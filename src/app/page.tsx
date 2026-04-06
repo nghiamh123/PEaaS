@@ -5,6 +5,32 @@ import { MagneticCard } from "@/components/ui/MagneticCard";
 import PromptDashboard from "@/components/ui/PromptDashboard";
 import { Footer } from "@/components/layout/Footer";
 
+// ─── Pricing Data ─────────────────────────────────────────────────────────────
+const PRICING_PLANS = [
+  {
+    name: "Starter",
+    price: "19",
+    conv: "~475k VNĐ",
+    features: ["30 generations / mo", "o1-preview engine", "Standard latency", "Email support"],
+    tag: "Entry",
+  },
+  {
+    name: "Pro",
+    price: "49",
+    conv: "~1.2tr VNĐ",
+    features: ["100 generations / mo", "Priority o1-preview", "Fastest response", "24/7 Priority support"],
+    tag: "Recommended",
+    highlight: true,
+  },
+  {
+    name: "Elite",
+    price: "99",
+    conv: "~2.4tr VNĐ",
+    features: ["300 generations / mo", "All Pro features", "Custom workflows", "Dedicated manager"],
+    tag: "Scale",
+  },
+];
+
 // ─── Lazy-load heavy 3D scene ─────────────────────────────────────────────────
 const HeroScene = lazy(() => import("@/components/3d/HeroScene"));
 
@@ -96,7 +122,7 @@ function Navbar() {
         <ul className="navbar__nav" role="list">
           <li><a href="#generate">Generate</a></li>
           <li><a href="#features">Features</a></li>
-          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="#pricing">Pricing</a></li>
           <li><a href="/history">History</a></li>
         </ul>
         <div className="navbar__actions">
@@ -335,7 +361,7 @@ function CTASection() {
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </a>
-            <a href="/pricing" className="btn btn--ghost" style={{ fontSize: 15, padding: "14px 32px" }}>
+            <a href="#pricing" className="btn btn--ghost" style={{ fontSize: 15, padding: "14px 32px" }}>
               View Pricing
             </a>
           </div>
@@ -348,6 +374,56 @@ function CTASection() {
 
 
 
+// ─── Pricing Section ──────────────────────────────────────────────────────────
+function PricingSection() {
+  return (
+    <section id="pricing" aria-labelledby="pricing-title">
+      <div className="grid-divider" aria-hidden="true" />
+      <div className="section">
+        <FadeUp>
+          <p className="section__label">// investment</p>
+          <h2 id="pricing-title" className="section__title" style={{ marginBottom: 64 }}>
+            Choose your <em>tier</em>
+          </h2>
+        </FadeUp>
+
+        <div className="pricing-grid">
+          {PRICING_PLANS.map((plan, i) => (
+            <FadeUp key={plan.name} delay={i * 0.1}>
+              <MagneticCard intensity={plan.highlight ? 4 : 8} className={`pricing-card ${plan.highlight ? "pricing-card--highlight" : ""}`}>
+                {plan.tag && <div className="pricing-tag">{plan.tag}</div>}
+                <div className="pricing-card__name">{plan.name}</div>
+                <div className="pricing-card__price-box">
+                  <div className="pricing-card__price">
+                    <sup>$</sup>{plan.price}<span>/mo</span>
+                  </div>
+                  <div className="pricing-card__conv">{plan.conv}</div>
+                </div>
+                <ul className="pricing-card__features" role="list">
+                  {plan.features.map((feat) => (
+                    <li key={feat} className="pricing-card__feature">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                      {feat}
+                    </li>
+                  ))}
+                </ul>
+                <a 
+                  href="/register" 
+                  className={`btn btn--pricing ${plan.highlight ? "btn--primary" : "btn--ghost"}`}
+                >
+                  Choose {plan.name}
+                </a>
+              </MagneticCard>
+            </FadeUp>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export default function HomePage() {
   return (
@@ -359,6 +435,7 @@ export default function HomePage() {
         <StatsSection />
         <GenerateSection />
         <FeaturesSection />
+        <PricingSection />
         <CTASection />
       </main>
       <Footer />
